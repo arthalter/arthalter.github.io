@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 年度巡礼 · AGA 颁奖盛典 | arthalter</title>
+  <meta name="description" content="arthalter 的 2026 年度总结与 AGA 颁奖盛典：通关游戏、已读书单、双城足迹、机甲拼装与黑听小约翰。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Starlight & Golden Embers Canvas -->
+  <canvas id="stageCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Confetti / Sparks Layer for AGA Winner Reveals -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar" id="topbar">
+    <a href="#hero" class="brand" aria-label="返回顶部">
+      <span class="brand-crest" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+          <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" stroke="currentColor" stroke-width="1.4" />
+          <polygon points="18,7 28,18 18,29 8,18" stroke="currentColor" stroke-width="1.1" opacity="0.65" />
+          <circle cx="18" cy="18" r="2.6" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong id="navBrandTitle">AGA · 2026</strong>
+        <span id="navBrandSub">ARTHALTER ARCHIVE</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview" data-nav="overview">年度概览</a>
+      <a href="#aga-games" data-nav="aga-games">AGA 游戏奖</a>
+      <a href="#aga-books" data-nav="aga-books">AGA 文学奖</a>
+      <a href="#travel" data-nav="travel">双城足迹</a>
+      <a href="#hobby" data-nav="hobby">模型与黑听</a>
+      <a href="#epilogue" data-nav="epilogue">岁末票根</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="soundToggleBtn" title="切换仪式音效" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="btn-label">音效关</span>
+      </button>
+      <button type="button" class="gold-btn" id="openEditorBtn" title="可视化编辑全部内容 (快捷键 E)">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M13.8 3.2a2 2 0 0 1 2.8 2.8L7.4 15.2l-3.9 1.1 1.1-3.9 9.2-9.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>编辑内容</span>
+      </button>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开导航" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="#hero">序幕</a>
+    <a href="#overview">年度概览</a>
+    <a href="#aga-games">AGA 游戏大赏</a>
+    <a href="#aga-books">AGA 文学大赏</a>
+    <a href="#travel">双城足迹</a>
+    <a href="#hobby">模型与黑听</a>
+    <a href="#epilogue">岁末票根</a>
+  </div>
+
+  <!-- Scroll Progress Chapter Spine (Desktop) -->
+  <aside class="chapter-rail" aria-label="阅读进度">
+    <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+    <ul class="rail-dots" id="railDots">
+      <li><a href="#hero" data-section="hero" class="active"><span>序幕</span></a></li>
+      <li><a href="#overview" data-section="overview"><span>概览</span></a></li>
+      <li><a href="#aga-games" data-section="aga-games"><span>游戏奖</span></a></li>
+      <li><a href="#aga-books" data-section="aga-books"><span>文学奖</span></a></li>
+      <li><a href="#travel" data-section="travel"><span>双城</span></a></li>
+      <li><a href="#hobby" data-section="hobby"><span>模型</span></a></li>
+      <li><a href="#epilogue" data-section="epilogue"><span>尾声</span></a></li>
+    </ul>
+  </aside>
+
+  <main id="mainContent">
+    <!-- ================================================================
+         SECTION 01 · HERO CURTAIN
+    ================================================================= -->
+    <section class="hero" id="hero">
+      <div class="hero-stage-lights" aria-hidden="true">
+        <div class="beam beam-left"></div>
+        <div class="beam beam-right"></div>
+        <div class="radial-aura"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-crest-wrap reveal-up">
+          <svg class="hero-crest" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <circle cx="110" cy="110" r="98" stroke="url(#goldGrad)" stroke-width="0.9" stroke-dasharray="3 6" opacity="0.55" />
+            <circle cx="110" cy="110" r="82" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.7" />
+            <polygon points="110,20 188,65 188,155 110,200 32,155 32,65" stroke="url(#goldGrad)" stroke-width="1.3" />
+            <polygon points="110,44 166,110 110,176 54,110" stroke="url(#goldGrad)" stroke-width="1.1" opacity="0.85" />
+            <!-- Subtle Laurel Arcs -->
+            <path d="M58 148 C44 126, 44 92, 62 70" stroke="url(#goldGrad)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M162 148 C176 126, 176 92, 158 70" stroke="url(#goldGrad)" stroke-width="1.6" stroke-linecap="round" />
+            <text x="110" y="106" text-anchor="middle" fill="#F2DEC0" font-family="Cinzel, serif" font-size="30" font-weight="700" letter-spacing="6">AGA</text>
+            <text x="110" y="131" text-anchor="middle" fill="#D9B675" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="4">2026</text>
+            <defs>
+              <linearGradient id="goldGrad" x1="20" y1="20" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F7E7C8" />
+                <stop offset="0.5" stop-color="#C89B4F" />
+                <stop offset="1" stop-color="#7B5B28" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="hero-date reveal-up" id="heroDateLabel">2026.12.31 · 岁末封存</p>
+        <h1 class="hero-title reveal-up" id="heroTitle">二〇二六 · 年度巡礼</h1>
+        <p class="hero-subtitle reveal-up" id="heroSubtitle"></p>
+
+        <div class="hero-actions reveal-up">
+          <a href="#aga-games" class="cta-primary" id="startCeremonyBtn">
+            <span>进入 AGA 颁奖盛典</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#overview" class="cta-secondary">
+            <span>总览 2026 档案</span>
+          </a>
+        </div>
+
+        <div class="hero-quote-bar reveal-up">
+          <span class="author-chip" id="heroAuthorChip">@arthalter</span>
+          <p id="heroQuote"></p>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>SCROLL TO EXPLORE</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 02 · ANNUAL OVERVIEW & KINETIC MARQUEE
+    ================================================================= -->
+    <section class="section overview-section" id="overview">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="section-kicker">CHAPTER I · YEAR AT A GLANCE</div>
+          <h2 class="section-title">这一年的刻度</h2>
+          <p class="section-lead">数字只是目录，真正留下来的是每一次通关后的余韵、合上书页的叹息，和深夜桌前剪下的水口。</p>
+        </div>
+
+        <div class="metrics-grid" id="metricsGrid">
+          <!-- Populated dynamically from data.js -->
+        </div>
+      </div>
+
+      <!-- Kinetic Marquee -->
+      <div class="marquee-wrap" aria-label="2026 年度关键词">
+        <div class="marquee-track" id="marqueeTrack1"></div>
+        <div class="marquee-track marquee-reverse" id="marqueeTrack2"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 03 · AGA 2026 GAME AWARDS (IGA / TGA CEREMONY STAGE)
+    ================================================================= -->
+    <section class="section gala-section gala-games" id="aga-games">
+      <div class="gala-backdrop-layer" id="gameStageBackdrop" aria-hidden="true"></div>
+      <div class="container">
+        <div class="gala-header reveal-up">
+          <div class="gala-title-group">
+            <div class="section-kicker">CHAPTER II · ARTHALTER GRAND AWARDS</div>
+            <h2 class="section-title">
+              <span class="aga-wordmark">AGA 2026</span>
+              <span>年度游戏大赏</span>
+            </h2>
+            <p class="section-lead">灵感来自 IGA / TGA 颁奖礼现场。选择奖项拆封揭晓今年通关的六款心头好，点击任意封面可展开完整档案。</p>
+          </div>
+          <div class="gala-header-controls">
+            <button type="button" class="ghost-gold-btn" id="revealAllGameAwardsBtn">一键揭晓全部奖项</button>
+            <button type="button" class="ghost-btn" id="resetGameAwardsBtn">重新封存信封</button>
+          </div>
+        </div>
+
+        <!-- Category Rail -->
+        <div class="award-tabs" id="gameAwardTabs" role="tablist" aria-label="AGA 游戏奖项列表"></div>
+
+        <!-- Live Ceremony Spotlight Stage -->
+        <div class="ceremony-stage reveal-up" id="gameCeremonyStage">
+          <!-- Dynamically rendered active award stage -->
+        </div>
+
+        <!-- Full Cleared Games Gallery Wall -->
+        <div class="showcase-subheader reveal-up">
+          <div>
+            <h3>2026 通关游戏巡礼墙</h3>
+            <p>全部 <span id="gameCountLabel">6</span> 款通关作品 · 移动鼠标感受卡片光影，点击查看高清详情</p>
+          </div>
+          <div class="filter-pills" id="gameFilterPills">
+            <button type="button" class="pill active" data-filter="all">全部作品</button>
+            <button type="button" class="pill" data-filter="winners">仅看获奖</button>
+          </div>
+        </div>
+
+        <div class="poster-grid" id="gamesPosterGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 04 · AGA 2026 BOOK AWARDS (LITERARY GALA)
+    ================================================================= -->
+    <section class="section gala-section gala-books" id="aga-books">
+      <div class="gala-backdrop-layer" id="bookStageBackdrop" aria-hidden="true"></div>
+      <div class="container">
+        <div class="gala-header reveal-up">
+          <div class="gala-title-group">
+            <div class="section-kicker">CHAPTER III · AGA LITERARY HONORS</div>
+            <h2 class="section-title">
+              <span class="aga-wordmark">AGA 2026</span>
+              <span>年度文学大赏</span>
+            </h2>
+            <p class="section-lead">从大黎山下的青灰铜镜到末日炉火旁的无限轮回，为 2026 年读完的六部长篇加冕。</p>
+          </div>
+          <div class="gala-header-controls">
+            <button type="button" class="ghost-gold-btn" id="revealAllBookAwardsBtn">一键揭晓全部书奖</button>
+            <button type="button" class="ghost-btn" id="resetBookAwardsBtn">重新封存信封</button>
+          </div>
+        </div>
+
+        <!-- Category Rail -->
+        <div class="award-tabs" id="bookAwardTabs" role="tablist" aria-label="AGA 文学奖项列表"></div>
+
+        <!-- Live Ceremony Spotlight Stage -->
+        <div class="ceremony-stage ceremony-stage-books reveal-up" id="bookCeremonyStage">
+          <!-- Dynamically rendered active book award stage -->
+        </div>
+
+        <!-- Full Finished Books Gallery Wall -->
+        <div class="showcase-subheader reveal-up">
+          <div>
+            <h3>2026 完读书单典藏墙</h3>
+            <p>全部 <span id="bookCountLabel">6</span> 部已读书籍 · 书脊质感呈现，点击打开阅读档案</p>
+          </div>
+          <div class="filter-pills" id="bookFilterPills">
+            <button type="button" class="pill active" data-filter="all">全部书籍</button>
+            <button type="button" class="pill" data-filter="winners">仅看获奖</button>
+          </div>
+        </div>
+
+        <div class="poster-grid books-grid" id="booksPosterGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 05 · TRAVEL FOOTPRINTS (SUZHOU & JINGZHOU)
+    ================================================================= -->
+    <section class="section travel-section" id="travel">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="section-kicker">CHAPTER IV · FOOTPRINTS ALONG THE YANGTZE</div>
+          <h2 class="section-title">双城足迹 · 长江一线</h2>
+          <p class="section-lead">一西一东，一重楚风汉韵的厚实城墙，一重粉墙黛瓦的姑苏水影。</p>
+        </div>
+
+        <!-- Stylized Interactive Route Map -->
+        <div class="route-map-card reveal-up" id="routeMapCard">
+          <div class="route-map-header">
+            <span class="mono-tag">YANGTZE CORRIDOR · 2026 ROUTE LOG</span>
+            <span class="route-distance" id="routeSummaryText">荆州 ⇄ 苏州 · 双城坐标连线</span>
+          </div>
+          <div class="route-svg-stage" id="routeSvgStage">
+            <!-- Rendered dynamically from data.cities -->
+          </div>
+        </div>
+
+        <!-- City Postcard Stories -->
+        <div class="cities-showcase" id="citiesShowcase"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 06 · NEW HOBBY: MECHA MODEL KITS × XIAOYUEHAN PODCAST
+    ================================================================= -->
+    <section class="section hobby-section" id="hobby">
+      <div class="blueprint-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="section-kicker">CHAPTER V · NEW SKILL UNLOCKED</div>
+          <h2 class="section-title" id="hobbySectionTitle">新副本解锁：拼装模型 × 黑听小约翰</h2>
+          <p class="section-lead" id="hobbySectionSubtitle"></p>
+        </div>
+
+        <!-- Part A: Mecha Hangar Showcase -->
+        <div class="hangar-wrap reveal-up">
+          <div class="hangar-topbar">
+            <div class="hangar-status">
+              <span class="status-dot"></span>
+              <span>ARTHALTER MODEL HANGAR // 2026 COMPLETED UNITS</span>
+            </div>
+            <div class="hangar-switcher" id="hangarSwitcher" role="tablist" aria-label="模型切换"></div>
+          </div>
+
+          <div class="hangar-stage" id="hangarStage"></div>
+        </div>
+
+        <!-- Part B: Tongliao Radio / Xiaoyuehan Black-Listening Cassette Deck -->
+        <div class="podcast-deck reveal-up" id="podcastDeck"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 07 · EPILOGUE & COLLECTIBLE 2026 TICKET
+    ================================================================= -->
+    <section class="section epilogue-section" id="epilogue">
+      <div class="container">
+        <div class="epilogue-layout">
+          <div class="epilogue-copy reveal-up">
+            <div class="section-kicker">EPILOGUE · DECEMBER 31, 2026</div>
+            <h2 class="section-title" id="closingTitle">致 2026 的最后一夜</h2>
+            <p class="epilogue-text" id="closingMessage"></p>
+            <p class="epilogue-sign" id="closingSign"></p>
+
+            <div class="epilogue-actions">
+              <button type="button" class="cta-primary" id="epilogueEditBtn">
+                <span>自由编辑年度内容</span>
+              </button>
+              <button type="button" class="cta-secondary" id="quickExportDataBtn">
+                <span>导出 data.js 文件</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Collectible Foil Ticket -->
+          <div class="ticket-wrap reveal-up">
+            <div class="foil-ticket" id="foilTicket" data-tilt>
+              <div class="ticket-glare" aria-hidden="true"></div>
+              <div class="ticket-top">
+                <span class="ticket-badge">ADMIT ONE · ARCHIVE PASS</span>
+                <span class="ticket-year">2026</span>
+              </div>
+              <div class="ticket-title-block">
+                <div class="ticket-aga">AGA 2026</div>
+                <div class="ticket-holder" id="ticketHolder">@arthalter · 年度封存票根</div>
+              </div>
+              <div class="ticket-divider"></div>
+              <dl class="ticket-summary" id="ticketSummary"></dl>
+              <div class="ticket-footer">
+                <div class="barcode" aria-hidden="true"></div>
+                <span class="ticket-serial">NO. 2026-1231-AGA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <span>© 2026 arthalter · AGA 年度个人档案</span>
+          <span>数据独立存储于 <code>data.js</code>，支持离线打开与内置可视化编辑</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       CINEMATIC WORK DETAIL MODAL (GAMES & BOOKS)
+  ================================================================= -->
+  <div class="modal-overlay" id="detailModal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card" id="detailModalCard">
+      <button type="button" class="modal-close" id="detailModalClose" aria-label="关闭弹窗">✕</button>
+      <div class="modal-hero-bg" id="detailModalBg"></div>
+      <div class="modal-content" id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       BUILT-IN VISUAL CONTENT STUDIO DRAWER (EDIT WITHOUT TOUCHING HTML)
+  ================================================================= -->
+  <div class="editor-backdrop" id="editorBackdrop" hidden></div>
+  <aside class="editor-drawer" id="editorDrawer" aria-label="年度报告内容编辑器" aria-hidden="true">
+    <div class="editor-header">
+      <div>
+        <h2>内容工作室</h2>
+        <p id="editorSaveStatus">实时预览 · 修改自动暂存本地，可随时导出 data.js</p>
+      </div>
+      <button type="button" class="editor-close" id="closeEditorBtn" aria-label="关闭编辑器">✕</button>
+    </div>
+
+    <div class="editor-tabs" id="editorTabs" role="tablist">
+      <button type="button" class="ed-tab active" data-tab="meta">基本信息</button>
+      <button type="button" class="ed-tab" data-tab="games">游戏库</button>
+      <button type="button" class="ed-tab" data-tab="gameAwards">游戏奖项</button>
+      <button type="button" class="ed-tab" data-tab="books">书单库</button>
+      <button type="button" class="ed-tab" data-tab="bookAwards">文学奖项</button>
+      <button type="button" class="ed-tab" data-tab="cities">城市足迹</button>
+      <button type="button" class="ed-tab" data-tab="hobby">模型与黑听</button>
+      <button type="button" class="ed-tab" data-tab="io">导入/导出</button>
+    </div>
+
+    <div class="editor-body" id="editorBody"></div>
+
+    <div class="editor-footer">
+      <button type="button" class="ed-btn-secondary" id="editorResetBtn">恢复默认</button>
+      <button type="button" class="ed-btn-primary" id="editorExportJsBtn">导出 data.js</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- External Data File (Editable directly without touching HTML!) -->
+  <script src="data.js"></script>
+  <!-- Interactive Application & Animations -->
+  <script src="app.js"></script>
+</body>
+</html>
